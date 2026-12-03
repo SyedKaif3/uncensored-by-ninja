@@ -24,7 +24,7 @@
       }
     };
   </script>
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body class="text-zinc-100 font-sans antialiased selection:bg-zinc-700 selection:text-white min-h-screen flex flex-col">
 
@@ -61,29 +61,16 @@
           </svg>
           <span>Follow</span>
         </button>
-
-        <button
-          type="button"
-          id="mobile-menu-btn"
-          aria-expanded="false"
-          aria-controls="mobile-menu"
-          aria-label="Toggle navigation menu"
-          class="md:hidden inline-flex items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] p-1.5 text-zinc-200 hover:bg-white/[0.08]"
-        >
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M4 6h16M4 12h16M4 18h16"/>
-          </svg>
-        </button>
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
-    <nav id="mobile-menu" aria-label="Mobile navigation" class="hidden md:hidden border-t border-white/[0.07] bg-[#0b0d12]/95 px-4 py-3">
-      <div class="grid grid-cols-2 gap-2 text-xs font-medium">
-        <a href="index.html" class="rounded-lg bg-white/[0.08] px-3 py-2 text-white" aria-current="page">Models</a>
-        <a href="benchmarks.html" class="rounded-lg bg-white/[0.03] px-3 py-2 text-zinc-300 hover:bg-white/[0.07]">Benchmarks</a>
-        <a href="guide.html" class="rounded-lg bg-white/[0.03] px-3 py-2 text-zinc-300 hover:bg-white/[0.07]">Guide</a>
-        <a href="about.html" class="rounded-lg bg-white/[0.03] px-3 py-2 text-zinc-300 hover:bg-white/[0.07]">About</a>
+    <!-- Always-visible Mobile Navigation Bar -->
+    <nav aria-label="Mobile navigation" class="md:hidden border-t border-white/[0.07] px-4 py-2">
+      <div class="flex items-center justify-between gap-1.5 text-center text-[11px] font-medium">
+        <a href="index.html" class="rounded-lg bg-white/[0.1] px-2 py-1.5 text-white" aria-current="page">Models</a>
+        <a href="benchmarks.html" class="rounded-lg bg-white/[0.03] px-2 py-1.5 text-zinc-400 hover:text-white">Benchmarks</a>
+        <a href="guide.html" class="rounded-lg bg-white/[0.03] px-2 py-1.5 text-zinc-400 hover:text-white">Guide</a>
+        <a href="about.html" class="rounded-lg bg-white/[0.03] px-2 py-1.5 text-zinc-400 hover:text-white">About</a>
       </div>
     </nav>
   </header>
@@ -295,7 +282,7 @@
   </dialog>
 
   <script src="models-data.js"></script>
-  <script src="shared.js?v=9"></script>
+  <script src="shared.js?v=10"></script>
   <script src="app.js"></script>
 </body>
 </html>
