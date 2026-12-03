@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Uncensored Models — Popular abliterated models for coding and general use.">
+  <title>Uncensored Models — Abliterated AI Directory</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css?v=7">
+</head>
+<body class="text-zinc-100 font-sans antialiased selection:bg-zinc-700 selection:text-white min-h-screen flex flex-col">
+
+  <!-- Subtle ambient top glow -->
+  <div class="ambient-glow pointer-events-none fixed inset-x-0 top-0 h-96 bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,rgba(255,255,255,0.07),transparent)]" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-white/[0.07] bg-[#09090b]/80 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <a href="index.html" class="flex items-center gap-2.5 group focus:outline-none">
+        <img
+          src="pfp.jpg"
+          alt="Uncensored Models (@NINJA____1)"
+          class="h-8 w-8 rounded-lg border border-white/10 object-cover shadow-inner transition-transform duration-200 group-hover:scale-105"
+        >
+        <span class="text-sm font-semibold tracking-tight text-zinc-100">Uncensored Models</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="flex items-center gap-4 sm:gap-6 text-sm text-zinc-400">
+        <a href="index.html" class="font-medium text-white" aria-current="page">Models</a>
+        <a href="benchmarks.html" class="transition-colors hover:text-zinc-100">Benchmarks</a>
+        <a href="guide.html" class="transition-colors hover:text-zinc-100">Guide</a>
+        <a href="about.html" class="hidden sm:inline transition-colors hover:text-zinc-100">About</a>
+        <button
+          type="button"
+          id="open-twitter-modal-btn"
+          class="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-zinc-200 transition-all hover:border-white/20 hover:bg-white/[0.08]"
+        >
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+          <span>Follow</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero Section -->
+    <section class="relative mx-auto max-w-6xl px-4 pt-14 pb-8 sm:px-6 sm:pt-20 sm:pb-10">
+      <div class="hero-entrance max-w-2xl">
+        <h1 class="text-3xl font-bold tracking-tight text-white sm:text-5xl">
+          Uncensored Models
+        </h1>
+        <p class="mt-3 text-base leading-relaxed text-zinc-400 sm:text-lg">
+          Popular abliterated models for coding and general use
+        </p>
+      </div>
+
+      <!-- Search, Filters & Sort Controls -->
+      <div class="hero-entrance mt-8 space-y-3.5" style="animation-delay: 80ms;">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div class="relative flex-1 max-w-md">
+            <label for="search-input" class="sr-only">Search models</label>
+            <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Search models..."
+              autocomplete="off"
+              class="w-full rounded-xl border border-white/10 bg-[#111114] py-2.5 pl-10 pr-12 text-sm text-zinc-100 placeholder-zinc-500 shadow-sm transition-colors focus:border-zinc-500 focus:outline-none focus:ring-1 focus:ring-zinc-500"
+            >
+            <kbd class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 hidden sm:inline-flex items-center rounded border border-white/10 bg-zinc-900 px-1.5 py-0.5 font-mono text-[10px] text-zinc-500">/</kbd>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <label for="sort-select" class="text-xs font-medium text-zinc-500">Sort:</label>
+            <select
+              id="sort-select"
+              class="rounded-xl border border-white/10 bg-[#111114] px-3 py-2 text-xs font-medium text-zinc-200 transition-colors focus:border-zinc-500 focus:outline-none"
+            >
+              <option value="recommended">Recommended</option>
+              <option value="vram-asc">Lowest VRAM</option>
+              <option value="size-desc">Largest Size</option>
+              <option value="context-desc">Longest Context</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- VRAM & Focus Filters -->
+        <div class="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by VRAM">
+            <span class="mr-1 text-xs font-medium text-zinc-500">VRAM:</span>
+            <button type="button" class="filter-pill-btn vram-filter-btn active" data-vram="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-pill-btn vram-filter-btn" data-vram="8GB" aria-pressed="false">8GB</button>
+            <button type="button" class="filter-pill-btn vram-filter-btn" data-vram="16GB" aria-pressed="false">16GB</button>
+            <button type="button" class="filter-pill-btn vram-filter-btn" data-vram="24GB" aria-pressed="false">24GB</button>
+            <button type="button" class="filter-pill-btn vram-filter-btn" data-vram="40GB+" aria-pressed="false">40GB+</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by Use Case">
+            <span class="mr-1 text-xs font-medium text-zinc-500">Focus:</span>
+            <button type="button" class="filter-pill-btn category-filter-btn active" data-category="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-pill-btn category-filter-btn" data-category="Coding" aria-pressed="false">Coding</button>
+            <button type="button" class="filter-pill-btn category-filter-btn" data-category="Reasoning" aria-pressed="false">Reasoning</button>
+            <button type="button" class="filter-pill-btn category-filter-btn" data-category="General" aria-pressed="false">General</button>
+            <button type="button" class="filter-pill-btn category-filter-btn" data-category="Low VRAM" aria-pressed="false">Low VRAM</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Models Grid Section -->
+    <section id="models" class="mx-auto max-w-6xl px-4 pb-16 sm:px-6" aria-label="Model directory">
+      <div class="mb-4 flex items-center justify-between text-xs text-zinc-500">
+        <p id="results-count" aria-live="polite">Showing 12 of 12 models</p>
+        <div class="flex items-center gap-4">
+          <a href="benchmarks.html" class="hidden sm:inline text-zinc-400 hover:text-zinc-200 transition-colors">Check GPU fit &rarr;</a>
+          <button type="button" id="reset-filters-btn" class="hidden text-zinc-400 underline underline-offset-4 hover:text-zinc-200">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <div id="models-grid" class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <!-- Rendered by app.js -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden rounded-2xl border border-dashed border-white/10 bg-[#111114]/60 px-6 py-14 text-center">
+        <p class="text-sm font-medium text-zinc-300">No models found.</p>
+        <button type="button" id="empty-reset-btn" class="mt-4 rounded-lg border border-white/10 bg-white/[0.05] px-4 py-2 text-xs font-medium text-zinc-200 transition-colors hover:bg-white/[0.1]">
+          Show all models
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Compare Bar -->
+  <div id="compare-bar" class="hidden fixed bottom-4 left-1/2 z-40 -translate-x-1/2 w-[calc(100%-2rem)] max-w-xl rounded-2xl border border-white/15 bg-[#141418]/95 px-4 py-3 shadow-2xl backdrop-blur-xl">
+    <div class="flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-xs font-semibold text-emerald-400" id="compare-count">0</span>
+        <p class="truncate text-xs font-medium text-zinc-200" id="compare-names">Select models to compare</p>
+      </div>
+      <div class="flex shrink-0 items-center gap-2">
+        <button type="button" id="compare-clear-btn" class="rounded-lg border border-white/10 px-2.5 py-1.5 text-xs font-medium text-zinc-400 transition-colors hover:bg-white/[0.06] hover:text-white">
+          Clear
+        </button>
+        <button type="button" id="compare-open-btn" class="rounded-lg bg-white px-3.5 py-1.5 text-xs font-semibold text-zinc-950 transition-colors hover:bg-zinc-200 disabled:opacity-40" disabled>
+          Compare
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer & Disclaimer -->
+  <footer class="border-t border-white/[0.07] bg-[#09090b]">
+    <div class="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:flex-row sm:items-start sm:justify-between sm:px-6">
+      <div>
+        <div class="text-sm font-semibold text-zinc-200">Uncensored Models</div>
+        <p class="mt-2 text-xs text-zinc-400">
+          These models have reduced refusals. Use responsibly.
+        </p>
+      </div>
+
+      <div class="flex flex-col items-start sm:items-end">
+        <a
+          href="https://x.com/NINJA____1"
+          class="external-link-trigger inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-zinc-200 transition-colors hover:border-white/20 hover:bg-white/[0.08]"
+          data-label="@NINJA____1 on X"
+          data-url="https://x.com/NINJA____1"
+        >
+          <img src="pfp.jpg" alt="" class="h-4 w-4 rounded-full object-cover" aria-hidden="true">
+          <span>Follow @NINJA____1 on X</span>
+        </a>
+        <div class="link-confirm-slot"></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mandatory Twitter/X Follow Gate Modal -->
+  <dialog id="twitter-dialog" closedby="none" aria-labelledby="twitter-dialog-title" class="app-dialog m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-white/15 bg-[#121216] p-6 text-zinc-100 shadow-2xl">
+    <div class="flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img src="pfp.jpg" alt="@NINJA____1" class="h-12 w-12 shrink-0 rounded-xl border border-white/15 object-cover">
+        <div>
+          <p class="text-sm font-semibold text-white">@NINJA____1</p>
+          <p class="text-xs text-zinc-400">X / Twitter</p>
+        </div>
+      </div>
+      <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">Required</span>
+    </div>
+
+    <h1 id="twitter-dialog-title" class="mt-5 text-lg font-semibold tracking-tight text-white">
+      Follow @NINJA____1 on X
+    </h1>
+    <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+      Follow me on Twitter/X for more free AI tools and updates.
+    </p>
+
+    <div class="mt-6 flex flex-col gap-2.5">
+      <a
+        href="https://x.com/intent/follow?screen_name=NINJA____1"
+        target="_blank"
+        rel="noopener noreferrer"
+        id="twitter-follow-action"
+        class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-semibold text-zinc-950 transition-all hover:bg-zinc-200"
+      >
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+        <span>1. Follow @NINJA____1 on X</span>
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M7 17 17 7M7 7h10v10"/>
+        </svg>
+      </a>
+
+      <button
+        type="button"
+        id="unlock-site-btn"
+        disabled
+        class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-zinc-400 transition-all disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        <span id="unlock-btn-text">2. I&apos;ve Followed — Continue to Website</span>
+      </button>
+      <p id="follow-gate-hint" class="text-center text-[11px] text-zinc-500">
+        Click Follow above first to unlock.
+      </p>
+    </div>
+  </dialog>
+
+  <!-- Model Technical Details Modal -->
+  <dialog id="model-details-dialog" closedby="any" aria-labelledby="details-dialog-title" class="app-dialog m-auto w-[calc(100%-2rem)] max-w-xl rounded-2xl border border-white/15 bg-[#121216] p-6 text-zinc-100 shadow-2xl">
+    <div id="model-details-content"></div>
+  </dialog>
+
+  <!-- Model Comparison Modal -->
+  <dialog id="compare-dialog" closedby="any" aria-labelledby="compare-dialog-title" class="app-dialog m-auto w-[calc(100%-2rem)] max-w-3xl rounded-2xl border border-white/15 bg-[#121216] p-6 text-zinc-100 shadow-2xl">
+    <div class="flex items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
+      <h1 id="compare-dialog-title" class="text-lg font-semibold tracking-tight text-white">Model Comparison</h1>
+      <button type="button" id="compare-close-btn" aria-label="Close comparison" class="rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-white/[0.06] hover:text-zinc-100">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div id="compare-table-wrap" class="mt-4 overflow-x-auto"></div>
+  </dialog>
+
+  <script src="models-data.js"></script>
+  <script src="shared.js?v=8"></script>
+  <script src="app.js"></script>
+</body>
+</html>

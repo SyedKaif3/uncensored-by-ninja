@@ -1,0 +1,426 @@
+/* Clean Obsidian-Slate Moon Haze Theme + Crisp Text Gradients */
+:root {
+  color-scheme: dark;
+  --scrollbar-track: #09090b;
+  --scrollbar-thumb: #27272a;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hide underlying site until follow gate is unlocked (zero-ms flash) */
+body:not(.gate-unlocked) > header,
+body:not(.gate-unlocked) > main,
+body:not(.gate-unlocked) > footer {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Clean dark obsidian-slate canvas with subtle ambient glow */
+body {
+  position: relative;
+  overflow-x: hidden;
+  background-color: #09090b;
+  background-image:
+    radial-gradient(ellipse 65% 45% at 50% -5%, rgba(129, 140, 248, 0.12), transparent 70%),
+    radial-gradient(ellipse 45% 35% at 0% 35%, rgba(56, 189, 248, 0.05), transparent 70%),
+    radial-gradient(ellipse 45% 35% at 100% 35%, rgba(167, 139, 250, 0.05), transparent 70%),
+    linear-gradient(180deg, #09090b 0%, #0b0d12 50%, #0e1017 100%);
+  background-attachment: fixed;
+  color: #f4f4f5;
+}
+
+/* Subtle micro-dot grid */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(ellipse 85% 65% at 50% 10%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 10%, #000 30%, transparent 100%);
+}
+
+/* Fine Moon-Haze film grain overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Crisp Silver-to-Slate/Indigo Text Gradient for Hero Headings */
+main h1 {
+  background: linear-gradient(135deg, #ffffff 0%, #e4e4e7 48%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Page Load & Follow-Gate Unlock Transition Animation */
+@media (prefers-reduced-motion: no-preference) {
+  main {
+    animation: pageEnter 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  main.site-unlocking {
+    animation: unlockReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes unlockReveal {
+  0% {
+    opacity: 0.35;
+    transform: scale(0.975) translateY(14px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* Nav link animated underline */
+header nav a {
+  position: relative;
+}
+
+header nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, #e4e4e7, transparent);
+  transform: scaleX(0);
+  opacity: 0;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+}
+
+header nav a:hover::after,
+header nav a[aria-current="page"]::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* Modal scroll containment & backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(5, 5, 8, 0.8);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+#twitter-dialog::backdrop {
+  background: rgba(5, 5, 8, 0.88);
+  backdrop-filter: blur(16px);
+}
+
+/* Shared modal entry/exit animation */
+.app-dialog {
+  opacity: 0;
+  translate: 0 14px;
+  scale: 0.96;
+  transition:
+    opacity 0.26s ease-out,
+    translate 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    scale 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    display 0.26s,
+    overlay 0.26s;
+  transition-behavior: allow-discrete;
+}
+
+.app-dialog[open] {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+}
+
+@starting-style {
+  .app-dialog[open] {
+    opacity: 0;
+    translate: 0 14px;
+    scale: 0.96;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-dialog {
+    translate: none;
+    scale: none;
+    transition-duration: 0.1s;
+  }
+  @starting-style {
+    .app-dialog[open] {
+      translate: none;
+      scale: none;
+    }
+  }
+}
+
+/* Ambient Hero Glow Animation */
+@media (prefers-reduced-motion: no-preference) {
+  .ambient-glow {
+    animation: ambientFloat 10s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes ambientFloat {
+  0% {
+    opacity: 0.65;
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translateY(12px) scale(1.06);
+  }
+  100% {
+    opacity: 0.75;
+    transform: translateY(4px) scale(1.03);
+  }
+}
+
+/* Filter Pill Buttons (VRAM, Category, GPU) */
+.filter-pill-btn {
+  padding: 0.42rem 0.82rem;
+  border-radius: 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #a1a1aa;
+  background: #111114;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.filter-pill-btn:hover {
+  color: #f4f4f5;
+  border-color: rgba(255, 255, 255, 0.22);
+  background: #18181d;
+  transform: translateY(-1px);
+}
+
+.filter-pill-btn:active {
+  transform: scale(0.96);
+}
+
+.filter-pill-btn.active {
+  color: #09090b;
+  background: #f4f4f5;
+  border-color: #f4f4f5;
+  box-shadow: 0 0 20px -4px rgba(255, 255, 255, 0.35);
+}
+
+/* Hero entrance animation */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-entrance {
+    animation: fadeSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+/* Scroll-reveal utility */
+.reveal-on-scroll {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-on-scroll {
+    opacity: 0;
+    translate: 0 20px;
+    scale: 0.985;
+    transition:
+      opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+      translate 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+      scale 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.25s ease,
+      transform 0.25s ease;
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .reveal-on-scroll.is-visible {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+/* Model Card Styling, Spotlight & Staggered Entrance */
+.model-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(165deg, rgba(24, 24, 30, 0.72) 0%, rgba(14, 14, 18, 0.94) 100%);
+  padding: 1.35rem;
+  box-shadow: 0 4px 24px -8px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition:
+    transform 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.26s ease,
+    box-shadow 0.26s ease,
+    background 0.26s ease;
+}
+
+/* Cursor-tracking spotlight overlay */
+.model-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    380px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 255, 255, 0.065),
+    transparent 60%
+  );
+  transition: opacity 0.3s ease;
+}
+
+.model-card:hover::before {
+  opacity: 1;
+}
+
+.model-card:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: linear-gradient(165deg, rgba(30, 31, 39, 0.85) 0%, rgba(17, 17, 22, 0.98) 100%);
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.model-card.is-compared {
+  border-color: rgba(16, 185, 129, 0.5);
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.25), 0 14px 36px -12px rgba(16, 185, 129, 0.15);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .model-card {
+    animation: cardFadeScale 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--card-index, 0) * 45ms);
+  }
+
+  .model-card:hover {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes cardFadeScale {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+    scale: 0.97;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Benchmarks table row entrance */
+@media (prefers-reduced-motion: no-preference) {
+  .compat-row {
+    animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--row-index, 0) * 30ms);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #compare-bar:not(.hidden) {
+    animation: compareBarIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@keyframes compareBarIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 16px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* Copy button tactile pop */
+.copy-cmd-btn:active,
+.details-btn:active,
+.compare-toggle-btn:active,
+.external-link-trigger:active {
+  transform: scale(0.97);
+}
+
+/* Inline Link Confirmation Panel */
+.confirm-panel {
+  margin-top: 0.6rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #18181d;
+  padding: 0.65rem 0.75rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .confirm-panel {
+    animation: confirmReveal 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@keyframes confirmReveal {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+    scale: 0.98;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
