@@ -154,10 +154,10 @@ function renderModels() {
           <div class="mt-auto pt-4">
             <div class="flex items-center gap-2">
               <a
-                href="${window.escapeHtml(model.huggingfaceUrl)}"
+                href="${window.escapeHtml(window.sanitizeUrl(model.huggingfaceUrl))}"
                 class="external-link-trigger flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-xs font-medium text-zinc-100 transition-all hover:border-white/25 hover:bg-white/[0.09]"
                 data-label="Hugging Face"
-                data-url="${window.escapeHtml(model.huggingfaceUrl)}"
+                data-url="${window.escapeHtml(window.sanitizeUrl(model.huggingfaceUrl))}"
               >
                 <span>Hugging Face</span>
                 <svg class="h-3.5 w-3.5 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -283,10 +283,10 @@ function openModelDetails(modelId) {
 
     <div class="mt-6 pt-4 border-t border-white/[0.08]">
       <a
-        href="${window.escapeHtml(model.huggingfaceUrl)}"
+        href="${window.escapeHtml(window.sanitizeUrl(model.huggingfaceUrl))}"
         class="external-link-trigger flex w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-semibold text-zinc-950 transition-colors hover:bg-zinc-200"
         data-label="Hugging Face"
-        data-url="${window.escapeHtml(model.huggingfaceUrl)}"
+        data-url="${window.escapeHtml(window.sanitizeUrl(model.huggingfaceUrl))}"
       >
         <span>Open on Hugging Face</span>
         <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">

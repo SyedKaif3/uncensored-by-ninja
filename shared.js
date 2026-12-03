@@ -1,7 +1,22 @@
 window.escapeHtml = function (str) {
-  const div = document.createElement('div');
-  div.textContent = str;
-  return div.innerHTML;
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+};
+
+window.sanitizeUrl = function (rawUrl) {
+  try {
+    const parsed = new URL(String(rawUrl ?? ''), window.location.origin);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed.href;
+    }
+  } catch {
+    // Invalid URL
+  }
+  return '#';
 };
 
 // Copy Ollama Command Handler
@@ -62,7 +77,7 @@ document.addEventListener('click', (event) => {
 
     closeAllConfirmPanels();
 
-    const url = trigger.getAttribute('data-url');
+    const url = window.sanitizeUrl(trigger.getAttribute('data-url'));
     const label = trigger.getAttribute('data-label') || 'external site';
 
     slot.innerHTML = `
