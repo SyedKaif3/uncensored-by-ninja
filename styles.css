@@ -149,6 +149,8 @@ dialog::backdrop {
 
 /* Shared modal entry/exit animation */
 .app-dialog {
+  max-height: 90dvh;
+  overflow-y: auto;
   opacity: 0;
   translate: 0 14px;
   scale: 0.96;

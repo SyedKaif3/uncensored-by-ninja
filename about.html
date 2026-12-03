@@ -24,7 +24,7 @@
       }
     };
   </script>
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body class="text-zinc-100 font-sans antialiased selection:bg-zinc-700 selection:text-white min-h-screen flex flex-col">
 
@@ -38,17 +38,33 @@
         <span class="text-sm font-semibold tracking-tight text-zinc-100">Uncensored Models</span>
       </a>
 
-      <nav aria-label="Primary navigation" class="flex items-center gap-4 sm:gap-6 text-sm text-zinc-400">
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-6 text-sm text-zinc-400">
         <a href="index.html" class="transition-colors hover:text-zinc-100">Models</a>
         <a href="benchmarks.html" class="transition-colors hover:text-zinc-100">Benchmarks</a>
         <a href="guide.html" class="transition-colors hover:text-zinc-100">Guide</a>
         <a href="about.html" class="font-medium text-white" aria-current="page">About</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
         <button type="button" id="open-twitter-modal-btn" class="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-zinc-200 transition-all hover:border-white/20 hover:bg-white/[0.08]">
           <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
           <span>Follow</span>
         </button>
-      </nav>
+
+        <button type="button" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu" class="md:hidden inline-flex items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] p-1.5 text-zinc-200 hover:bg-white/[0.08]">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
     </div>
+
+    <nav id="mobile-menu" aria-label="Mobile navigation" class="hidden md:hidden border-t border-white/[0.07] bg-[#0b0d12]/95 px-4 py-3">
+      <div class="grid grid-cols-2 gap-2 text-xs font-medium">
+        <a href="index.html" class="rounded-lg bg-white/[0.03] px-3 py-2 text-zinc-300 hover:bg-white/[0.07]">Models</a>
+        <a href="benchmarks.html" class="rounded-lg bg-white/[0.03] px-3 py-2 text-zinc-300 hover:bg-white/[0.07]">Benchmarks</a>
+        <a href="guide.html" class="rounded-lg bg-white/[0.03] px-3 py-2 text-zinc-300 hover:bg-white/[0.07]">Guide</a>
+        <a href="about.html" class="rounded-lg bg-white/[0.08] px-3 py-2 text-white" aria-current="page">About</a>
+      </div>
+    </nav>
   </header>
 
   <main class="flex-1">
@@ -163,6 +179,6 @@
     </div>
   </dialog>
 
-  <script src="shared.js?v=8"></script>
+  <script src="shared.js?v=9"></script>
 </body>
 </html>

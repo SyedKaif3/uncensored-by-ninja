@@ -152,10 +152,10 @@ function renderModels() {
           </div>
 
           <div class="mt-auto pt-4">
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <a
                 href="${window.escapeHtml(window.sanitizeUrl(model.huggingfaceUrl))}"
-                class="external-link-trigger flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-xs font-medium text-zinc-100 transition-all hover:border-white/25 hover:bg-white/[0.09]"
+                class="external-link-trigger min-w-[130px] flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-xs font-medium text-zinc-100 transition-all hover:border-white/25 hover:bg-white/[0.09]"
                 data-label="Hugging Face"
                 data-url="${window.escapeHtml(window.sanitizeUrl(model.huggingfaceUrl))}"
               >
