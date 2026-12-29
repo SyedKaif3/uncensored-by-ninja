@@ -28,7 +28,7 @@
   </script>
   <link rel="stylesheet" href="styles.css?v=10">
 </head>
-<body class="text-zinc-100 font-sans antialiased selection:bg-zinc-700 selection:text-white min-h-screen flex flex-col">
+<body class="gate-unlocked text-zinc-100 font-sans antialiased selection:bg-zinc-700 selection:text-white min-h-screen flex flex-col">
 
   <div class="ambient-glow pointer-events-none fixed inset-x-0 top-0 h-96 bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,rgba(255,255,255,0.06),transparent)]" aria-hidden="true"></div>
 
@@ -186,31 +186,6 @@ SYSTEM "Concise senior engineer. Output clean code."</pre>
       </div>
     </div>
   </footer>
-
-  <!-- Mandatory Twitter/X Follow Gate Modal -->
-  <dialog id="twitter-dialog" closedby="none" aria-labelledby="twitter-dialog-title" class="app-dialog m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-white/15 bg-[#121216] p-6 text-zinc-100 shadow-2xl">
-    <div class="flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <img src="pfp.jpg" alt="@NINJA____1" class="h-12 w-12 shrink-0 rounded-xl border border-white/15 object-cover">
-        <div>
-          <p class="text-sm font-semibold text-white">@NINJA____1</p>
-          <p class="text-xs text-zinc-400">X / Twitter</p>
-        </div>
-      </div>
-      <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">Required</span>
-    </div>
-    <h1 id="twitter-dialog-title" class="mt-5 text-lg font-semibold tracking-tight text-white">Follow @NINJA____1 on X</h1>
-    <p class="mt-2 text-sm leading-relaxed text-zinc-400">Follow me on Twitter/X for more free AI tools and updates.</p>
-    <div class="mt-6 flex flex-col gap-2.5">
-      <a href="https://x.com/intent/follow?screen_name=NINJA____1" target="_blank" rel="noopener noreferrer" id="twitter-follow-action" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-semibold text-zinc-950 transition-all hover:bg-zinc-200">
-        <span>1. Follow @NINJA____1 on X</span>
-      </a>
-      <button type="button" id="unlock-site-btn" disabled class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-zinc-400 transition-all disabled:cursor-not-allowed disabled:opacity-50">
-        <span>2. I&apos;ve Followed — Continue to Website</span>
-      </button>
-      <p id="follow-gate-hint" class="text-center text-[11px] text-zinc-500">Click Follow above first to unlock.</p>
-    </div>
-  </dialog>
 
   <script src="shared.js?v=10"></script>
 </body>
